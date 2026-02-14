@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Quieres ser mi San Valentín? 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #ffd1ff 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Partículas flotantes */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 51, 102, 0.6);
+            font-size: 20px;
+            animation: floatHeart 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal */
+        .propuesta-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 50px 50px 30px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 51, 102, 0.3),
+                        0 0 0 2px rgba(255, 255, 255, 0.5) inset,
+                        0 0 30px rgba(255, 192, 203, 0.5);
+            max-width: 90%;
+            width: 600px;
+            position: relative;
+            z-index: 10;
+            animation: containerAppear 1s ease-out;
+            transform-origin: center;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+
+        @keyframes containerAppear {
+            0% {
+                transform: scale(0.5) translateY(50px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #ff3366;
+            margin-bottom: 20px;
+            font-size: 2.8em;
+            text-shadow: 3px 3px 0 #ffe6f0;
+            animation: titleLatido 1.5s ease-in-out infinite;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+            flex-shrink: 0;
+        }
+
+        @keyframes titleLatido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1::before, h1::after {
+            content: '💝';
+            position: absolute;
+            font-size: 0.8em;
+            animation: heartsRotate 3s linear infinite;
+        }
+
+        h1::before {
+            left: -30px;
+            top: 0;
+        }
+
+        h1::after {
+            right: -30px;
+            top: 0;
+        }
+
+        @keyframes heartsRotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Contenedor de botones con altura fija */
+        .botones-propuesta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px 0;
+            position: relative;
+            min-height: 120px;
+            flex-shrink: 0;
+            align-items: center;
+        }
+
+        .btn-si, .btn-no {
+            padding: 18px 50px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 2px;
+        }
+
+        .btn-si {
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            color: white;
+            transform-origin: center;
+            position: relative;
+            z-index: 20;
+            animation: siPulse 2s infinite;
+            max-width: 200px;
+            transition: transform 0.3s ease, margin-top 0.3s ease;
+        }
+
+        @keyframes siPulse {
+            0%, 100% { box-shadow: 0 10px 20px rgba(255, 51, 102, 0.4); }
+            50% { box-shadow: 0 20px 30px rgba(255, 51, 102, 0.8); }
+        }
+
+        .btn-si::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-si:hover::before {
+            left: 100%;
+        }
+
+        .btn-si:hover {
+            transform: scale(1.1) translateY(-3px);
+            background: linear-gradient(45deg, #ff1a4f, #ff5252);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #ccc, #ddd);
+            color: #666;
+            position: relative;
+            z-index: 10;
+            transition: left 0.3s ease, top 0.3s ease, transform 0.3s ease;
+            max-width: 200px;
+        }
+
+        .btn-no:hover {
+            background: linear-gradient(45deg, #bbb, #ccc);
+            transform: translateY(-2px);
+        }
+
+        .btn-no-moved {
+            position: fixed !important;
+            transition: left 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), 
+                        top 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+        }
+
+        /* Efecto de ondas en los botones */
+        .btn-si::after, .btn-no::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .btn-si:active::after, .btn-no:active::after {
+            width: 200px;
+            height: 200px;
+            opacity: 0;
+        }
+
+        /* Contenedor del mensaje con altura fija */
+        .mensaje-container {
+            margin-top: 20px;
+            min-height: 120px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mensaje-convencimiento {
+            color: #ff3366;
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            animation: mensajeAppear 0.5s ease;
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.2);
+            line-height: 1.5;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes mensajeAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .corazon-flotante {
+            position: absolute;
+            pointer-events: none;
+            font-size: 30px;
+            animation: flotarCorazon 1.5s ease-out forwards;
+            z-index: 100;
+            filter: drop-shadow(0 0 10px rgba(255, 51, 102, 0.5));
+        }
+
+        @keyframes flotarCorazon {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) scale(1.3) rotate(10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) scale(0.8) rotate(20deg);
+            }
+        }
+
+        /* Contador de intentos */
+        .intentos-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #ff3366;
+            font-weight: bold;
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            z-index: 20;
+        }
+
+        /* Fuegos artificiales pequeños */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffd700, #ffaa00);
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(2) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .propuesta-container {
+                padding: 30px 20px 20px 20px;
+                min-height: 400px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .btn-si, .btn-no {
+                padding: 12px 30px;
+                font-size: 1.2em;
+            }
+            
+            .botones-propuesta {
+                gap: 20px;
+            }
+            
+            .mensaje-convencimiento {
+                font-size: 1em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de corazones flotantes -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Contador de intentos -->
+    <div class="intentos-counter" id="intentosCounter">
+        💕 Intentos: <span id="intentosCount">0</span>
+    </div>
+
+    <div class="propuesta-container">
+        <h1>💝 ¿Quieres ser mi San Valentín? 💝</h1>
+        
+        <div class="botones-propuesta" id="botones-propuesta">
+            <button class="btn-si" id="btn-si" onclick="aceptarPropuesta()">SÍ</button>
+            <button class="btn-no" id="btn-no" onclick="rechazarPropuesta()">NO</button>
+        </div>
+        
+        <div class="mensaje-container">
+            <div class="mensaje-convencimiento" id="mensaje-convencimiento">
+                ✨ Presiona SÍ para hacer feliz a tu amor ✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tamañoSi = 1;
+        let intentosNo = 0;
+        let indiceMensaje = 0; // Variable para controlar el índice del mensaje actual
+        let escalaMaxima = 2.5; // Escala máxima para el botón SÍ
+        
+        // Mensajes exactamente como los pediste
+        const mensajesConvencimiento = [
+            "💘 “Dale… di que síiii 😌 no te vas a arrepentir.”",
+            "🌹 “Presiona ‘Sí’… confía en mí, será la mejor decisión del día.”",
+            "💞 “Vamos… no lo pienses tanto, tu corazón ya dijo que sí.”",
+            "😏 “Ese botón de ‘Sí’ te está llamando… yo también.”",
+            "💖 “Atrévete… presiona ‘Sí’ y deja que empiece algo hermoso.”",
+            "✨ “Un pequeño clic, una gran historia.”",
+            "🔥 “Dale que sí… y prometo hacer que valga totalmente la pena.”"
+        ];
+
+        // Crear corazones flotantes
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = ['❤️', '💖', '💗', '💓', '💕', '💘'][Math.floor(Math.random() * 6)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Crear chispas
+        function createSparkle(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.background = `radial-gradient(circle, ${['#ffd700', '#ffaa00', '#ff6b6b', '#ff3366'][Math.floor(Math.random() * 4)]}, gold)`;
+                sparkle.style.transform = `rotate(${i * 45}deg) translate(${20 + Math.random() * 30}px)`;
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }
+        }
+
+        // Función para mover el botón NO a una posición aleatoria
+        function moverBotonNo() {
+            const btnNo = document.getElementById('btn-no');
+            
+            // Calcular límites (dejar un margen de seguridad)
+            const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+            
+            // Generar coordenadas aleatorias
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            // Aplicar la nueva posición
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            btnNo.classList.add('btn-no-moved');
+            
+            // Pequeña animación de rebote
+            btnNo.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                btnNo.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function rechazarPropuesta() {
+            const btnSi = document.getElementById('btn-si');
+            const mensajeDiv = document.getElementById('mensaje-convencimiento');
+            const intentosSpan = document.getElementById('intentosCount');
+            
+            // Mover el botón NO a una posición aleatoria (siempre)
+            moverBotonNo();
+            
+            // Aumentar tamaño del botón SÍ con límite
+            if (tamañoSi < escalaMaxima) {
+                tamañoSi += 0.15;
+                btnSi.style.transform = `scale(${tamañoSi})`;
+                
+                // Ajustar margen superior para que no tape el mensaje
+                btnSi.style.marginTop = `-${(tamañoSi - 1) * 20}px`;
+            }
+            
+            // Mostrar mensaje de convencimiento en orden SECUENCIAL
+            mensajeDiv.textContent = mensajesConvencimiento[indiceMensaje];
+            
+            // Incrementar el índice para el próximo mensaje
+            indiceMensaje++;
+            // Si llegamos al final del array, volvemos al principio
+            if (indiceMensaje >= mensajesConvencimiento.length) {
+                indiceMensaje = 0;
+            }
+            
+            // Hacer que el mensaje brille
+            mensajeDiv.style.background = 'rgba(255, 255, 255, 0.8)';
+            mensajeDiv.style.boxShadow = '0 0 30px rgba(255, 51, 102, 0.5)';
+            setTimeout(() => {
+                mensajeDiv.style.background = 'rgba(255, 255, 255, 0.5)';
+                mensajeDiv.style.boxShadow = '0 5px 15px rgba(255, 51, 102, 0.2)';
+            }, 300);
+            
+            // Crear efectos visuales
+            crearCorazon();
+            
+            // Crear chispas alrededor del botón SÍ para llamar la atención
+            const rectSi = btnSi.getBoundingClientRect();
+            createSparkle(rectSi.left + rectSi.width/2, rectSi.top + rectSi.height/2);
+            
+            // Incrementar contador
+            intentosNo++;
+            intentosSpan.textContent = intentosNo;
+            
+            // Mensajes especiales según intentos (siempre promoviendo el SÍ)
+            if (intentosNo === 5) {
+                mensajeDiv.textContent = "💪 ¡5 intentos! " + mensajesConvencimiento[2];
+                // Hacer que el botón SÍ brille más
+                btnSi.style.boxShadow = '0 0 50px gold';
+            } else if (intentosNo === 10) {
+                mensajeDiv.textContent = "🎉 ¡10 intentos! " + mensajesConvencimiento[4];
+                // Crear lluvia de corazones
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => crearCorazon(), i * 200);
+                }
+            } else if (intentosNo === 15) {
+                mensajeDiv.textContent = "🏆 ¡15 intentos! " + mensajesConvencimiento[0];
+                // Hacer que el título también brille
+                document.querySelector('h1').style.animation = 'titleLatido 0.5s ease-in-out infinite';
+            } else if (intentosNo === 20) {
+                mensajeDiv.textContent = "💫 ¡20 intentos! " + mensajesConvencimiento[6];
+                if (tamañoSi < escalaMaxima) {
+                    tamañoSi += 0.3; // Bonus de crecimiento
+                    btnSi.style.transform = `scale(${tamañoSi})`;
+                    btnSi.style.marginTop = `-${(tamañoSi - 1) * 25}px`;
+                }
+            } else if (intentosNo === 25) {
+                mensajeDiv.textContent = "👑 ¡25 intentos! " + mensajesConvencimiento[1];
+                // Explosión de corazones
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => crearCorazon(), i * 100);
+                }
+            } else if (intentosNo === 30) {
+                mensajeDiv.textContent = "🎪 ¡30 intentos! ¡El NO ya no tiene dónde esconderse! " + mensajesConvencimiento[3];
+                // Hacer que el botón NO sea aún más difícil de atrapar
+                moverBotonNo(); // Movimiento extra
+            } else if (intentosNo === 35) {
+                mensajeDiv.textContent = "🚀 ¡35 intentos! El NO viaja a la velocidad de la luz " + mensajesConvencimiento[5];
+            } else if (intentosNo === 40) {
+                mensajeDiv.textContent = "🌈 ¡40 intentos! El NO está en otra dimensión " + mensajesConvencimiento[0];
+            } else if (intentosNo === 45) {
+                mensajeDiv.textContent = "🎯 ¡45 intentos! Pero el SÍ siempre te espera " + mensajesConvencimiento[2];
+            } else if (intentosNo === 50) {
+                mensajeDiv.textContent = "🏆 ¡50 INTENTOS! ¡RÉCORD MUNDIAL! " + mensajesConvencimiento[4];
+                // Mega explosión de corazones
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => crearCorazon(), i * 50);
+                }
+            }
+            
+            // Mensaje especial si el SÍ ya es muy grande
+            if (tamañoSi >= escalaMaxima) {
+                mensajeDiv.textContent = "🌍 " + mensajesConvencimiento[3] + " (¡EL SÍ YA ES GIGANTE!)";
+                mensajeDiv.style.fontSize = '1.4em';
+            } else if (tamañoSi > 2) {
+                mensajeDiv.textContent = "🌟 " + mensajesConvencimiento[5] + " (¡Mira cómo crece el SÍ!)";
+            }
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            const corazones = ['❤️', '💖', '💗', '💓', '💕', '💘', '💝', '💞'];
+            corazon.innerHTML = corazones[Math.floor(Math.random() * corazones.length)];
+            corazon.className = 'corazon-flotante';
+            corazon.style.left = Math.random() * window.innerWidth + 'px';
+            corazon.style.top = Math.random() * window.innerHeight + 'px';
+            corazon.style.fontSize = (20 + Math.random() * 30) + 'px';
+            
+            document.body.appendChild(corazon);
+            
+            setTimeout(() => {
+                corazon.remove();
+            }, 1500);
+        }
+
+        function aceptarPropuesta() {
+            // Crear explosión de corazones
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const corazon = document.createElement('div');
+                    corazon.innerHTML = '❤️';
+                    corazon.style.position = 'absolute';
+                    corazon.style.left = window.innerWidth/2 + (Math.random() - 0.5) * 600 + 'px';
+                    corazon.style.top = window.innerHeight/2 + (Math.random() - 0.5) * 600 + 'px';
+                    corazon.style.fontSize = (30 + Math.random() * 60) + 'px';
+                    corazon.style.animation = 'flotarCorazon 2s ease-out forwards';
+                    corazon.style.zIndex = '1000';
+                    document.body.appendChild(corazon);
+                    
+                    setTimeout(() => corazon.remove(), 2000);
+                }, i * 30);
+            }
+            
+            // Mensaje final antes de redirigir
+            const mensajeDiv = document.getElementById('mensaje-convencimiento');
+            mensajeDiv.textContent = "🎉 ¡SÍ! ¡Sabía que dirías que sí! Prepárate para tu sorpresa...";
+            mensajeDiv.style.background = 'linear-gradient(45deg, gold, pink)';
+            mensajeDiv.style.color = '#ff3366';
+            mensajeDiv.style.fontSize = '1.5em';
+            
+            // Redirigir después de la explosión de amor
+            setTimeout(() => {
+                window.location.href = 'index1.html';
+            }, 2000);
+        }
+
+        // Inicializar
+        window.onload = () => {
+            createFloatingHearts();
+            
+            // Crear corazones periódicamente
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    crearCorazon();
+                }
+            }, 4000);
+            
+            // Mensaje de bienvenida - mostrar el primer mensaje
+            setTimeout(() => {
+                document.getElementById('mensaje-convencimiento').textContent = mensajesConvencimiento[0];
+            }, 1000);
+            
+            // También mover el botón NO cada cierto tiempo para que sea aún más difícil (opcional)
+            // Esto hace que el botón NO se mueva solo si no lo presionan
+            setInterval(() => {
+                const btnNo = document.getElementById('btn-no');
+                // Solo si el botón NO ya se ha movido antes y la propuesta sigue activa
+                if (btnNo.classList.contains('btn-no-moved') && intentosNo > 0) {
+                    // 30% de probabilidad de moverse solo cada 5 segundos
+                    if (Math.random() < 0.3) {
+                        moverBotonNo();
+                    }
+                }
+            }, 5000);
+        };
+
+        // Prevenir que el botón NO se salga de la pantalla al redimensionar
+        window.addEventListener('resize', () => {
+            const btnNo = document.getElementById('btn-no');
+            if (btnNo.classList.contains('btn-no-moved')) {
+                const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+                const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+                
+                let left = parseFloat(btnNo.style.left);
+                let top = parseFloat(btnNo.style.top);
+                
+                if (left > maxX) btnNo.style.left = maxX + 'px';
+                if (top > maxY) btnNo.style.top = maxY + 'px';
+                if (left < 10) btnNo.style.left = '10px';
+                if (top < 10) btnNo.style.top = '10px';
+            }
+        });
+    </script>
+</body>
+</html>
